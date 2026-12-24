@@ -1,0 +1,88 @@
+.problem-detail-page {
+  min-height: 100vh;
+  padding: 120px 20px 80px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e3f2fd 100%);
+}
+
+.problem-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(30, 136, 229, 0.14);
+  box-shadow: 0 18px 50px rgba(30, 60, 114, 0.12);
+}
+
+.problem-detail-container h1 {
+  margin: 24px 0 30px;
+  color: #1e3c72;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+}
+
+.problem-detail-content p {
+  margin: 0 0 18px;
+  color: #4a5568;
+  font-size: 17px;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+.problem-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #e8f2ff;
+  color: #1e3c72;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.problem-back-link:hover {
+  background: #d6e9ff;
+}
+
+.problem-coordinator {
+  margin-top: 36px;
+  padding: 24px;
+  border-left: 5px solid #1e88e5;
+  border-radius: 12px;
+  background: #f1f7ff;
+}
+
+.problem-coordinator h2 {
+  margin: 0 0 14px;
+  color: #1e3c72;
+  font-size: 22px;
+}
+
+.problem-coordinator p {
+  margin: 6px 0;
+  color: #4a5568;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.problem-coordinator a {
+  color: #1e88e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .problem-detail-page {
+    padding: 100px 12px 50px;
+  }
+
+  .problem-detail-container {
+    padding: 28px 18px;
+  }
+
+  .problem-detail-content p {
+    font-size: 16px;
+    text-align: left;
+  }
+}
