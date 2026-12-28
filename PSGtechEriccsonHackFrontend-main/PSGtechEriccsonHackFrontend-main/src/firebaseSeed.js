@@ -9,22 +9,22 @@ export const seedFirebaseDefaults = async () => {
     maxSelectedTeams: VALIDATION_RULES.MAX_SELECTED_TEAMS,
   }, { merge: true });
 
-  if (!localStorage.getItem("registered_team_cleanup_done")) {
+  if (!localStorage.getItem("registered_team_cleanup_done_v2")) {
     const teamSnapshot = await getDocs(collection(db, "teams"));
     await Promise.all(
-      teamSnapshot.docs
-        .filter(teamDoc => teamDoc.id !== "xxx")
-        .map(teamDoc => deleteDoc(teamDoc.ref).catch(() => undefined))
+      teamSnapshot.docs.map(teamDoc =>
+        deleteDoc(teamDoc.ref).catch(() => undefined)
+      )
     );
 
-    await setDoc(doc(db, "teams", "xxx"), {
-      teamName: "xxx",
-      password: "xxx",
-      active: true,
-      selected: false,
-    }, { merge: true });
+    const proposalSnapshot = await getDocs(collection(db, "proposals"));
+    await Promise.all(
+      proposalSnapshot.docs.map(proposalDoc =>
+        deleteDoc(proposalDoc.ref).catch(() => undefined)
+      )
+    );
 
-    localStorage.setItem("registered_team_cleanup_done", "true");
+    localStorage.setItem("registered_team_cleanup_done_v2", "true");
   }
 
   const announcements = await getDocs(query(collection(db, "announcements"), limit(1)));
