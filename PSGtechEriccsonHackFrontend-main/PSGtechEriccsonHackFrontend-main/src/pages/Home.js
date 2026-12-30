@@ -11,35 +11,12 @@ const Home = ({ isLoggedIn, hasSubmittedProposal, onLoginClick, teamName }) => {
     const timer = setTimeout(() => {
       setIsVisible({
         hero: true,
-        features: true,
         timeline: true,
-        cta: true,
       });
     }, 100);
 
     return () => clearTimeout(timer);
   }, []);
-
-  const features = [
-    {
-      icon: "",
-      title: "Innovation First",
-      description:
-        "Push the boundaries of technology with cutting-edge solutions and creative thinking",
-    },
-    {
-      icon: "",
-      title: "Win Big",
-      description:
-        "Compete for exciting prizes and recognition from industry leaders",
-    },
-    {
-      icon: "",
-      title: "Learn & Grow",
-      description:
-        "Gain hands-on experience and mentorship from Ericsson experts",
-    },
-  ];
 
   const timeline = [
   {
@@ -107,6 +84,17 @@ const Home = ({ isLoggedIn, hasSubmittedProposal, onLoginClick, teamName }) => {
     { number: "30+", label: "Teams Competing" },
     { number: "15", label: "Finalist Teams" },
     { number: "24hrs", label: "Innovation Time" },
+  ];
+
+  const datasets = [
+    { name: "IEEE DataPort", url: "https://ieee-dataport.org/" },
+    { name: "DeepSense 6G", url: "https://www.deepsense6g.net/" },
+    { name: "Kaggle", url: "https://www.kaggle.com/" },
+    { name: "DeepMIMO", url: "https://deepmimo.net/" },
+    {
+      name: "Deep Telecom",
+      url: "https://github.com/kygoyuan2004/DeepTelecom_Partial",
+    },
   ];
 
   const problemStatements = [
@@ -319,35 +307,27 @@ const Home = ({ isLoggedIn, hasSubmittedProposal, onLoginClick, teamName }) => {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section
-        className={`features-section ${isVisible.features ? "visible" : ""}`}
-      >
+      {/* Datasets Section */}
+      <section className="tools-section datasets-section">
         <div className="section-container">
           <div className="section-header">
-            {/* <span className="section-tag">Why Participate</span> */}
-            <h2 className="section-title">Participate To</h2>
+            <h2 className="section-title">Datasets</h2>
             <p className="section-description">
-              Experience the perfect blend of learning, innovation, and
-              competition
+              Explore datasets and resources for your 6G use-case solutions
             </p>
           </div>
 
-          <div className="features-grid">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="feature-card"
-                style={{ animationDelay: `${index * 0.15}s` }}
+          <div className="tools-grid datasets-grid">
+            {datasets.map((dataset) => (
+              <a
+                className="tool-card dataset-card"
+                href={dataset.url}
+                key={dataset.name}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <div className="feature-icon-wrapper">
-                  <div className="feature-icon">{feature.icon}</div>
-                  <div className="feature-icon-bg"></div>
-                </div>
-                <h3 className="feature-title">{feature.title}</h3>
-                <p className="feature-description">{feature.description}</p>
-                <div className="feature-arrow"></div>
-              </div>
+                <h3>{dataset.name}</h3>
+              </a>
             ))}
           </div>
         </div>

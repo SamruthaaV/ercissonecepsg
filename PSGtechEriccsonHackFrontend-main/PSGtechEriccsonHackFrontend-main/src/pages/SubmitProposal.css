@@ -39,6 +39,97 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
+.proposal-template-guide {
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  border: 1px solid #d5e2f2;
+  border-left: 5px solid #1e3c72;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  color: #34445a;
+}
+
+.proposal-template-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.proposal-template-kicker {
+  margin-bottom: 4px;
+  color: #426698;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.proposal-template-heading h2 {
+  color: #183c6d;
+  font-size: 22px;
+}
+
+.proposal-template-limit {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #eaf1fb;
+  color: #1e3c72;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.proposal-template-download {
+  display: inline-block;
+  margin: 0 0 8px;
+  color: #1e4d8c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.proposal-template-download:hover {
+  color: #132f59;
+}
+
+.proposal-template-guide > p {
+  margin: 10px 0;
+}
+
+.proposal-template-sections {
+  display: grid;
+  gap: 8px;
+  padding-left: 24px;
+  line-height: 1.55;
+}
+
+.proposal-template-note {
+  padding-top: 12px;
+  border-top: 1px solid #e6edf6;
+  font-weight: 600;
+}
+
+.architecture-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  color: #34445a;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.architecture-confirmation input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #1e3c72;
+}
+
 .form-section {
   margin-bottom: 48px;
   padding-bottom: 32px;
@@ -172,6 +263,14 @@
 @media (max-width: 768px) {
   .proposal-form {
     padding: 24px;
+  }
+
+  .proposal-template-guide {
+    padding: 22px;
+  }
+
+  .proposal-template-heading {
+    flex-direction: column;
   }
 
   .section-title {

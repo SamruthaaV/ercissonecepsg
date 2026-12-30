@@ -385,3 +385,66 @@
 .navbar-menu::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.5);
 }
+
+/* Keep the four main links inside the three-line menu at every screen size. */
+.navbar-container {
+  position: relative;
+}
+
+.navbar-menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  width: min(340px, calc(100vw - 32px));
+  height: auto;
+  max-height: calc(100vh - 100px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 12px;
+  overflow-y: auto;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.navbar-menu.active {
+  right: 16px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.navbar-menu .nav-link {
+  width: 100%;
+  margin-bottom: 0;
+  justify-content: flex-start;
+}
+
+.navbar-menu .nav-auth {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 8px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 0;
+}
+
+.navbar-menu .user-name,
+.navbar-menu .btn {
+  justify-content: center;
+}
+
+.navbar-mobile-toggle {
+  display: flex;
+  border: 0;
+  background: transparent;
+}

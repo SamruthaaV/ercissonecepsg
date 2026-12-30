@@ -28,7 +28,10 @@ const Navbar = ({ isLoggedIn, onLogout, onLoginClick, currentUser }) => {
           </div>
         </Link>
 
-        <div className={`navbar-menu ${isMobileMenuOpen ? "active" : ""}`}>
+        <div
+          id="primary-navigation"
+          className={`navbar-menu ${isMobileMenuOpen ? "active" : ""}`}
+        >
           <Link
             to="/announcements"
             className={`nav-link ${
@@ -46,6 +49,15 @@ const Navbar = ({ isLoggedIn, onLogout, onLoginClick, currentUser }) => {
             onClick={closeMobileMenu}
           >
             Selected Teams
+          </Link>
+          <Link
+            to="/committee"
+            className={`nav-link ${
+              location.pathname === "/committee" ? "active" : ""
+            }`}
+            onClick={closeMobileMenu}
+          >
+            Committee
           </Link>
           {isLoggedIn && (
             <Link
@@ -89,14 +101,18 @@ const Navbar = ({ isLoggedIn, onLogout, onLoginClick, currentUser }) => {
           </div>
         </div>
 
-        <div
+        <button
+          type="button"
           className={`navbar-mobile-toggle ${isMobileMenuOpen ? "active" : ""}`}
           onClick={toggleMobileMenu}
+          aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="primary-navigation"
         >
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
       </div>
     </nav>
   );

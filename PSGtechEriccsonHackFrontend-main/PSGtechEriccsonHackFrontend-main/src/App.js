@@ -11,6 +11,7 @@ import Announcements from "./pages/Announcements";
 import SelectedTeams from "./pages/SelectedTeams";
 import SubmitProposal from "./pages/SubmitProposal";
 import AdminPanel from "./pages/AdminPanel";
+import Committee from "./pages/Committee";
 import LoginModal from "./components/LoginModal";
 import ProblemStatementDetail from "./pages/ProblemStatementDetail";
 import { seedFirebaseDefaults } from "./firebaseSeed";
@@ -86,6 +87,7 @@ function App() {
           />
           <Route path="/announcements" element={<Announcements />} />
           <Route path="/selected-teams" element={<SelectedTeams />} />
+          <Route path="/committee" element={<Committee />} />
           <Route
             path="/problem-statements/:slug"
             element={<ProblemStatementDetail />}

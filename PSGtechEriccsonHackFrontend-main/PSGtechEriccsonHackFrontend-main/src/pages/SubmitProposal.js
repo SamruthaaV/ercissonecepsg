@@ -23,11 +23,13 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
     projectLogoPublicId: '',
     teamComposition: '',
     problemStatement: '',
+    problemPotential: '',
     toolsAndMethodology: '',
     implementationPlan: '',
     projectFlowSlides: '',
     expectedResults: '',
     additionalDetails: '',
+    architectureDiagramIncluded: false,
     selectedProblemStatement: ''
   });
 
@@ -73,6 +75,8 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
           setFormData({
             ...proposalDoc.data(),
             teamName,
+            problemPotential: proposalDoc.data().problemPotential || '',
+            architectureDiagramIncluded: proposalDoc.data().architectureDiagramIncluded || false,
             students: registeredStudents.length ? registeredStudents : proposalDoc.data().students,
           });
         } else {
@@ -82,6 +86,8 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
             setFormData({
               ...parsedData,
               teamName,
+              problemPotential: parsedData.problemPotential || '',
+              architectureDiagramIncluded: parsedData.architectureDiagramIncluded || false,
               students: registeredStudents.length ? registeredStudents : parsedData.students,
             });
           } else if (registeredStudents.length) {
@@ -108,10 +114,10 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
   }, [formData, teamName]);
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }));
   };
 
@@ -255,10 +261,11 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
 
     // Check required fields
     if (!formData.projectTitle || !formData.problemStatement || 
+        !formData.problemPotential ||
         !formData.toolsAndMethodology || !formData.implementationPlan ||
         !formData.selectedProblemStatement ||
         !formData.projectFlowSlides || !formData.expectedResults ||
-        !formData.reportFileUrl) {
+        !formData.reportFileUrl || !formData.architectureDiagramIncluded) {
       return 'Please fill in all required fields';
     }
 
@@ -361,6 +368,37 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
             Proposal submission and editing are locked because the deadline has passed.
           </div>
         )}
+
+        <section className="proposal-template-guide" aria-labelledby="proposal-template-title">
+          <div className="proposal-template-heading">
+            <div>
+              <p className="proposal-template-kicker">Submission requirements</p>
+              <h2 id="proposal-template-title">Word report & presentation outline</h2>
+            </div>
+            <span className="proposal-template-limit">2-page Word report · Up to 5 slides</span>
+          </div>
+          <a
+            className="proposal-template-download"
+            href="/Proposal-Template.rtf"
+            download
+          >
+            Download Word-compatible report template
+          </a>
+          <p>
+            The Word report is the primary basis for proposal assessment. Keep it to two pages
+            and use these sections:
+          </p>
+          <ol className="proposal-template-sections">
+            <li><strong>Problem Statement:</strong> Briefly describe the selected problem within its theme.</li>
+            <li><strong>Problem Potential:</strong> Explain the real-world scale and market demand, using numbers where available.</li>
+            <li><strong>Solution Brief:</strong> Explain your communication-technology solution and how it may combine with AI, 6G, or other emerging technologies.</li>
+            <li><strong>Technology Brief:</strong> List the technologies, models, simulators, and tools planned for the demonstration.</li>
+          </ol>
+          <p className="proposal-template-note">
+            Include a clearly labelled architecture diagram. Use no more than five slides for
+            the architecture, system flow, and relevant articles, publications, or research.
+          </p>
+        </section>
 
         <form onSubmit={handleSubmit} className="proposal-form">
           <fieldset disabled={submissionLocked || loadingProposal} style={{ border: 0, margin: 0, padding: 0 }}>
@@ -573,43 +611,67 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
             <h2 className="section-title">Problem & Solution</h2>
             
             <div className="form-group">
-              <label>Problem Statement & Understanding *</label>
+              <label>Problem Statement *</label>
               <textarea
                 className="form-control"
                 name="problemStatement"
                 value={formData.problemStatement}
                 onChange={handleInputChange}
-                placeholder="Clearly define the problem you're addressing and your understanding of it..."
-                rows="6"
+                placeholder="Briefly describe the selected problem statement within its theme..."
+                rows="4"
                 required
               />
             </div>
 
             <div className="form-group">
-              <label>Tools & Methodology *</label>
+              <label>Problem Potential *</label>
+              <textarea
+                className="form-control"
+                name="problemPotential"
+                value={formData.problemPotential || ''}
+                onChange={handleInputChange}
+                placeholder="Describe the real-world scale of the problem and expected market demand. Include supporting numbers where available..."
+                rows="4"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Technology Brief *</label>
               <textarea
                 className="form-control"
                 name="toolsAndMethodology"
                 value={formData.toolsAndMethodology}
                 onChange={handleInputChange}
-                placeholder="List the tools, technologies, and methodologies you'll use..."
-                rows="6"
+                placeholder="List the technologies, models, simulators, and tools you plan to use for your demonstration..."
+                rows="4"
                 required
               />
             </div>
 
             <div className="form-group">
-              <label>Short Implementation Plan *</label>
+              <label>Solution Brief *</label>
               <textarea
                 className="form-control"
                 name="implementationPlan"
                 value={formData.implementationPlan}
                 onChange={handleInputChange}
-                placeholder="Outline your step-by-step implementation plan..."
-                rows="6"
+                placeholder="Explain how you will solve the selected problem using communication technology, potentially combined with AI, 6G, or other emerging technologies..."
+                rows="5"
                 required
               />
             </div>
+
+            <label className="architecture-confirmation">
+              <input
+                type="checkbox"
+                name="architectureDiagramIncluded"
+                checked={Boolean(formData.architectureDiagramIncluded)}
+                onChange={handleInputChange}
+                required
+              />
+              <span>I have included a labelled architecture diagram in the Word report and presentation slides. *</span>
+            </label>
           </div>
 
           {/* Project Flow & Results Section */}
@@ -617,7 +679,7 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
             <h2 className="section-title">Project Flow & Results</h2>
             
             <div className="form-group">
-              <label>Project Flow Slides (Google Docs/Slides Link) *</label>
+              <label>Presentation Slides (Google Slides Link, maximum 5) *</label>
               <input
                 type="url"
                 className="form-control"
@@ -628,7 +690,7 @@ const SubmitProposal = ({ teamName, onSubmitSuccess }) => {
                 required
               />
               <p className="field-hint">
-                Upload 5 slides showing your project workflow to Google Slides/Docs and share the link
+                Share up to 5 slides covering the solution architecture, system flow, and relevant supporting articles, publications, or research.
               </p>
             </div>
 
